@@ -16,7 +16,7 @@ then open http://localhost:8000
 
 ## Still to do
 - Replace the `[Draft]` FAQ answers in `index.html`
-- Set the investor inbox in `invest.html` (`data-email` on the form)
+- Optional: add an investor inbox in `invest.html` (`data-email` on the form). Empty for now, so the email opens with no recipient filled in.
 - Add the real App Store link (search for `TODO` in `index.html`)
 - Add destinations for Contact, Privacy Policy and Terms of Service
 
