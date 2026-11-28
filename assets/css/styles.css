@@ -129,14 +129,14 @@ h1, h2, p { margin: 0; }
 .eq {
   width: min(1312px, 100% - 48px); margin: 127px auto 0;
   display: grid;
-  grid-template-columns: minmax(min-content, 343fr) 300px minmax(0, 483fr);
+  grid-template-columns: minmax(min-content, 1fr) 300px minmax(0, 483px);
   grid-template-areas: "title visual copy" "tabs tabs tabs";
-  column-gap: clamp(24px, 7.7%, 101px);
+  column-gap: 48px; /* heading sits close to the phone */
   row-gap: 96px;
 }
 .eq-title { grid-area: title; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.15; text-align: right; justify-self: end; padding-top: 160px; }
 .eq-visual { grid-area: visual; position: relative; width: 300px; height: 650px; }
-.eq-copy { grid-area: copy; padding-top: 160px; font-size: 20px; line-height: 1.5; }
+.eq-copy { grid-area: copy; padding-top: 160px; padding-left: clamp(0px, 4vw, 53px); font-size: 20px; line-height: 1.5; }
 .eq-copy p + p, .eq-copy p + ul { margin-top: 30px; }
 .eq-copy strong { font-weight: 700; }
 .eq-copy ul { margin: 0; padding-left: 30px; }
