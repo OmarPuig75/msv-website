@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invest with us · My Soul Vibe</title>
+  <meta name="description" content="Lightbrite is building a new kind of emotional-wellness platform grounded in real measurement and personalized sound.">
+  <link rel="icon" href="assets/img/brand-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-invest">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="My Soul Vibe home">
+        <img src="assets/img/brand-mark.png" alt="" width="40" height="40">
+        <span>My Soul Vibe</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <img src="assets/icons/menu.svg" alt="" width="24" height="24">
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="index.html">My soul vibe</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#measure">How we measure EQ</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="invest.html" class="btn btn-orange nav-cta-mobile" aria-current="page">Invest with us</a>
+      </nav>
+      <a href="invest.html" class="btn btn-orange header-cta" aria-current="page">Invest with us</a>
+    </div>
+  </header>
+
+  <main class="invest">
+    <div class="invest-intro">
+      <h1>Invest with us</h1>
+      <p>Lightbrite is building a new kind of emotional-wellness platform grounded in real measurement and personalized sound. If you’re interested in what we’re creating and want to join us on this journey, we’d love to connect.</p>
+    </div>
+
+    <!-- TODO: set data-email to the inbox that should receive investor messages -->
+    <form class="invest-form" data-email="invest@example.com" novalidate>
+      <div>
+        <label for="firstName">First name</label>
+        <input id="firstName" name="firstName" placeholder="First name (required)" autocomplete="given-name" required>
+      </div>
+      <div>
+        <label for="lastName">Last name</label>
+        <input id="lastName" name="lastName" placeholder="Last name (required)" autocomplete="family-name" required>
+      </div>
+      <div class="full">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Email (required)" autocomplete="email" required>
+      </div>
+      <div class="full">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" placeholder="Subject (required)" required>
+      </div>
+      <div class="full">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Message (required)" required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Submit</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+      <p class="credit">product by <img src="assets/icons/lightbrite.svg" alt="Lightbrite" width="96" height="22"></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
