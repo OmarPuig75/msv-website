@@ -25,7 +25,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
 
 body {
   margin: 0;
@@ -118,8 +121,12 @@ h1, h2, p { margin: 0; }
 .hiw-steps button { display: block; width: 100%; text-align: left; font-family: var(--serif); font-size: 40px; line-height: 1.2; color: var(--ink); transition: color .2s; }
 .hiw-steps button:hover { color: var(--orange); }
 .hiw-steps li.is-active button { color: var(--orange); cursor: default; }
-.hiw-steps p { display: none; font-size: 20px; line-height: 1.5; padding-top: 4px; }
-.hiw-steps li.is-active p { display: block; }
+.hiw-desc {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .4s ease, opacity .3s ease;
+}
+.hiw-desc > p { overflow: hidden; min-height: 0; font-size: 20px; line-height: 1.5; }
+.hiw-steps li.is-active .hiw-desc { grid-template-rows: 1fr; opacity: 1; }
 
 /* ---------- Banner ---------- */
 .banner { position: relative; margin-top: 128px; height: 844px; overflow: hidden; }
@@ -179,10 +186,11 @@ h1, h2, p { margin: 0; }
 .faq summary::after {
   content: ""; flex: none; width: 24px; height: 24px;
   background: url("../icons/arrow-down.svg") center / 24px 24px no-repeat;
-  transition: transform .2s ease;
+  transition: transform .3s ease;
 }
-.faq details[open] summary::after { transform: rotate(180deg); }
+.faq details[open]:not(.is-closing) summary::after { transform: rotate(180deg); }
 .faq summary:hover { color: var(--orange); }
+.faq-answer { overflow: hidden; }
 .faq details p { padding: 0 48px 0 0; font-size: 16px; color: #444; max-width: 860px; }
 .faq details p + p { margin-top: 12px; }
 .faq details p:last-child { padding-bottom: 20px; }
