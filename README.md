@@ -15,7 +15,6 @@ Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve it as i
 then open http://localhost:8000
 
 ## Still to do
-- Replace the `[Draft]` FAQ answers in `index.html`
 - Optional: add an investor inbox in `invest.html` (`data-email` on the form). Empty for now, so the email opens with no recipient filled in.
 - Add the real App Store link (search for `TODO` in `index.html`)
 - Add destinations for Contact, Privacy Policy and Terms of Service
