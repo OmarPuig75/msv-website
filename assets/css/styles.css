@@ -146,9 +146,9 @@ h1, h2, p { margin: 0; }
   column-gap: 48px; /* heading sits close to the phone */
   row-gap: 96px;
 }
-.eq-title { grid-area: title; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.15; text-align: right; justify-self: end; padding-top: 160px; }
+.eq-title { grid-area: title; font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.15; text-align: right; justify-self: end; align-self: center; }
 .eq-visual { grid-area: visual; position: relative; width: 300px; height: 650px; }
-.eq-copy { grid-area: copy; padding-top: 160px; padding-left: clamp(0px, 4vw, 53px); font-size: 20px; line-height: 1.5; }
+.eq-copy { grid-area: copy; align-self: center; padding-left: clamp(0px, 4vw, 53px); font-size: 20px; line-height: 1.5; }
 .eq-copy p + p, .eq-copy p + ul { margin-top: 30px; }
 .eq-copy strong { font-weight: 700; }
 .eq-copy ul { margin: 0; padding-left: 30px; }
