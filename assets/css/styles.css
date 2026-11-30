@@ -158,21 +158,23 @@ h1, h2, p { margin: 0; }
 
 .eq-panel-visual { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
 .eq-panel-visual.is-active { opacity: 1; visibility: visible; }
-/* Resilience + Listening tabs: cards slide up into place over a blank phone screen.
-   Inactive: cards wait below, hidden. They reset only after the panel has faded out
-   (the .35s delay), so the slide replays every time the tab is opened. */
+/* Resilience + Listening tabs share one phone screen (no cross-fade between them).
+   Each card waits below, hidden. The current tab's cards slide up into place after the
+   other tab's cards have dropped away; the card inside the phone leads, the overhanging
+   card follows. */
 .phone-card, .eq-card {
   position: absolute; height: auto; opacity: 0;
-  transition: transform 0s .35s, opacity 0s .35s;
+  transition: transform .3s ease-in, opacity .25s ease;
 }
 .phone-frame .phone-card { inset: auto; left: 5px; width: 290px; height: auto; border-radius: 24px; transform: translateY(40px); }
 .eq-card { left: 46px; width: 316px; border-radius: 32px; box-shadow: var(--shadow-phone); transform: translateY(120px); }
-.eq-panel-visual.is-active .phone-card,
-.eq-panel-visual.is-active .eq-card {
+.phone-frame .phone-card.is-shown, .eq-card.is-shown {
   opacity: 1; transform: none;
-  transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .45s ease;
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1) .2s, opacity .45s ease .2s;
 }
-.eq-panel-visual.is-active .eq-card { transition-delay: .15s; }
+.eq-card.is-shown { transition-delay: .35s; }
+/* Leaving for another tab: the whole panel fades, so reset the cards quietly after it. */
+.eq-panel-visual:not(.is-active) :is(.phone-card, .eq-card) { transition: transform 0s .35s, opacity 0s .35s; }
 
 .eq-tabs { grid-area: tabs; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 48px; }
 .eq-tabs button {

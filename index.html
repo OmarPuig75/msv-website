@@ -116,19 +116,15 @@
         <div class="eq-panel-visual" data-tab-visual="1">
           <div class="phone-frame"><img src="assets/img/eq-vibegraph.webp" alt="Vibegraph screen" width="300" height="650" loading="lazy"></div>
         </div>
-        <div class="eq-panel-visual" data-tab-visual="2">
+        <!-- Resilience (2) and Listening (3) share one phone screen; only the cards move. -->
+        <div class="eq-panel-visual" data-tab-visual="2 3">
           <div class="phone-frame">
             <img src="assets/img/eq-phone-bg.webp" alt="" width="300" height="650" loading="lazy">
-            <img class="phone-card" style="top:302px" src="assets/img/eq-listening-card.webp" alt="" width="290" height="255" loading="lazy">
+            <img class="phone-card" data-for="3" style="top:40px" src="assets/img/eq-resilience-card.webp" alt="" width="290" height="256" loading="lazy">
+            <img class="phone-card" data-for="2" style="top:302px" src="assets/img/eq-listening-card.webp" alt="" width="290" height="255" loading="lazy">
           </div>
-          <img class="eq-card" style="top:0" src="assets/img/eq-resilience-card.webp" alt="Resilience status card" width="316" height="279" loading="lazy">
-        </div>
-        <div class="eq-panel-visual" data-tab-visual="3">
-          <div class="phone-frame">
-            <img src="assets/img/eq-phone-bg.webp" alt="" width="300" height="650" loading="lazy">
-            <img class="phone-card" style="top:40px" src="assets/img/eq-resilience-card.webp" alt="" width="290" height="256" loading="lazy">
-          </div>
-          <img class="eq-card" style="top:316px" src="assets/img/eq-listening-card.webp" alt="Listening trends card" width="316" height="278" loading="lazy">
+          <img class="eq-card" data-for="2" style="top:0" src="assets/img/eq-resilience-card.webp" alt="Resilience status card" width="316" height="279" loading="lazy">
+          <img class="eq-card" data-for="3" style="top:316px" src="assets/img/eq-listening-card.webp" alt="Listening trends card" width="316" height="278" loading="lazy">
         </div>
         <div class="eq-panel-visual" data-tab-visual="4">
           <div class="phone-frame"><img src="assets/img/eq-insights.webp" alt="Progress insights screen" width="300" height="650" loading="lazy"></div>
