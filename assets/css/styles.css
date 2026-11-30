@@ -16,11 +16,11 @@
   --serif: "Libre Baskerville", Baskerville, "Times New Roman", serif;
   --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
+  /* Phone mockup shadow: tight and soft (lighter than the Figma effect) */
   --shadow-phone:
-    0 17px 38px rgba(0,0,0,.10),
-    0 70px 70px rgba(0,0,0,.09),
-    0 157px 94px rgba(0,0,0,.05),
-    0 279px 111px rgba(0,0,0,.01);
+    0 2px 6px rgba(0,0,0,.05),
+    0 10px 24px rgba(0,0,0,.06),
+    0 24px 48px rgba(0,0,0,.04);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
