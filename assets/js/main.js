@@ -80,11 +80,38 @@
   });
 })();
 
-// 5. FAQ: only one answer open at a time.
-//    Newer browsers do this natively via <details name="faq">; this covers older ones.
+// 5. FAQ accordion: smooth open/close, only one answer open at a time.
 (function () {
   const items = [...document.querySelectorAll('.faq details')];
-  items.forEach((d) => d.addEventListener('toggle', () => {
-    if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
-  }));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(.4, 0, .2, 1)';
+  const DURATION = 350;
+
+  function animate(d, opening) {
+    const panel = d.querySelector('.faq-answer');
+    if (d._anim) d._anim.cancel();
+    if (reduce.matches) { d.open = opening; return; }
+    const start = opening ? 0 : panel.offsetHeight;
+    if (opening) d.open = true;
+    const end = opening ? panel.scrollHeight : 0;
+    d.classList.toggle('is-closing', !opening);
+    d._anim = panel.animate(
+      [{ height: start + 'px', opacity: opening ? 0 : 1 }, { height: end + 'px', opacity: opening ? 1 : 0 }],
+      { duration: DURATION, easing: EASE }
+    );
+    d._anim.onfinish = () => {
+      d._anim = null;
+      d.classList.remove('is-closing');
+      if (!opening) d.open = false;
+    };
+  }
+
+  items.forEach((d) => {
+    d.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault();
+      const opening = !d.open || d.classList.contains('is-closing');
+      if (opening) items.forEach((o) => { if (o !== d && o.open && !o.classList.contains('is-closing')) animate(o, false); });
+      animate(d, opening);
+    });
+  });
 })();
