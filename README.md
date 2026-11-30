@@ -1,7 +1,12 @@
 # My Soul Vibe website
 
-Static marketing site for My Soul Vibe, built from the Figma file "MSV website".
-Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve it as is.
+The website for My Soul Vibe, an app that measures emotional intelligence and uses
+personalized sound to help you stay centered. The site introduces the app, shows how it
+works and how it measures EQ, answers common questions, and gives investors a way to
+get in touch.
+
+Built with plain HTML, CSS and JavaScript. There's no build step, so GitHub Pages
+serves the files as they are.
 
 ## Files
 - `index.html` — home page (hero, How it works, banner, How we measure EQ, FAQ)
@@ -10,7 +15,6 @@ Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve it as i
 - `assets/js/main.js` — mobile menu, How it works steps, EQ tabs, invest form
 - `assets/img`, `assets/icons` — images and icons exported from Figma
 
-## Preview locally
 ## Live site
 [omarpuig75.github.io/msv-website](https://omarpuig75.github.io/msv-website/)
 
