@@ -49,7 +49,10 @@
       t.tabIndex = on ? 0 : -1;
     });
     panels.forEach((p, n) => { p.hidden = n !== i; });
-    visuals.forEach((v, n) => v.classList.toggle('is-active', n === i));
+    // A visual can serve several tabs (data-tab-visual="2 3"); its cards with
+    // data-for show only on their own tab, so switching between them moves just the cards.
+    visuals.forEach((v) => v.classList.toggle('is-active', v.dataset.tabVisual.split(' ').includes(String(i))));
+    root.querySelectorAll('[data-for]').forEach((c) => c.classList.toggle('is-shown', c.dataset.for === String(i)));
     if (focus) tabs[i].focus();
   }
   tabs.forEach((t, i) => {
