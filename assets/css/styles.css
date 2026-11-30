@@ -87,8 +87,6 @@ h1, h2, p { margin: 0; }
 .hero-intro { width: min(852px, 100% - 48px); margin-inline: auto; }
 .hero h1 { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.2; letter-spacing: -0.01em; width: min(1000px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
 .hero-intro p { margin-top: 17px; font-size: 20px; line-height: 1.5; }
-.app-store { display: inline-block; margin-top: 49px; }
-.app-store img { width: 158px; height: 53px; }
 
 .hero-gallery {
   display: flex; justify-content: center; gap: 32px;
@@ -266,8 +264,6 @@ h1, h2, p { margin: 0; }
   .hero-intro { width: 100%; padding-inline: 0; }
   .hero h1 { font-size: 36px; width: 100%; margin-left: 0; transform: none; }
   .hero-intro p { font-size: 16px; width: min(298px, 100% - 48px); margin-inline: auto; }
-  .app-store { margin-top: 17px; }
-  .app-store img { width: 153px; height: 51px; }
   .hero-gallery { margin-top: 62px; gap: 6px; }
   .hero-gallery img { flex-basis: 70px; border-radius: 10px; }
 
