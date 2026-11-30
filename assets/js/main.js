@@ -118,3 +118,26 @@
     });
   });
 })();
+
+// 6. Hero app screens: on desktop, place them so the top 75% shows in the first
+//    view and the bottom 25% sits below the fold, whatever the window height.
+//    Never closer than the design's 103px gap to the intro text.
+(function () {
+  const gallery = document.querySelector('.hero-gallery');
+  const img = gallery && gallery.querySelector('img');
+  if (!img) return;
+  const desktop = window.matchMedia('(min-width: 900px)');
+  const MIN_GAP = 103;
+  const VISIBLE = 0.75;
+
+  function place() {
+    if (!desktop.matches) { gallery.style.marginTop = ''; return; }
+    gallery.style.marginTop = MIN_GAP + 'px';
+    const textBottom = gallery.getBoundingClientRect().top + window.scrollY - MIN_GAP;
+    const want = window.innerHeight - img.getBoundingClientRect().height * VISIBLE - textBottom;
+    gallery.style.marginTop = Math.max(MIN_GAP, Math.round(want)) + 'px';
+  }
+  place();
+  window.addEventListener('resize', place);
+  window.addEventListener('load', place); // fonts and images can shift the text first
+})();
