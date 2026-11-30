@@ -79,3 +79,12 @@
     if (note) note.textContent = 'Your email app should open with your message ready to send.';
   });
 })();
+
+// 5. FAQ: only one answer open at a time.
+//    Newer browsers do this natively via <details name="faq">; this covers older ones.
+(function () {
+  const items = [...document.querySelectorAll('.faq details')];
+  items.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+})();
