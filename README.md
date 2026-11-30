@@ -11,8 +11,7 @@ Plain HTML, CSS and JavaScript. No build step, so GitHub Pages can serve it as i
 - `assets/img`, `assets/icons` — images and icons exported from Figma
 
 ## Preview locally
-    python3 -m http.server 8000
-then open http://localhost:8000
+    https://omarpuig75.github.io/msv-website/index.html#
 
 ## Still to do
 - Optional: add an investor inbox in `invest.html` (`data-email` on the form). Empty for now, so the email opens with no recipient filled in.
