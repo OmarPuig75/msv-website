@@ -119,23 +119,27 @@
   });
 })();
 
-// 6. Hero app screens: on desktop, place them so the top 75% shows in the first
-//    view and the bottom 25% sits below the fold, whatever the window height.
-//    Never closer than the design's 103px gap to the intro text.
+// 6. Hero layout on desktop: place the app screens so their top 75% shows in the
+//    first view (bottom 25% below the fold), then center the intro copy between
+//    the navigation and the screens, with equal space above and below it.
+//    Neither space goes below the design's 103px gap.
 (function () {
-  const gallery = document.querySelector('.hero-gallery');
+  const hero = document.querySelector('.hero');
+  const intro = hero && hero.querySelector('.hero-intro');
+  const gallery = hero && hero.querySelector('.hero-gallery');
   const img = gallery && gallery.querySelector('img');
-  if (!img) return;
+  if (!intro || !img) return;
   const desktop = window.matchMedia('(min-width: 900px)');
   const MIN_GAP = 103;
   const VISIBLE = 0.75;
 
   function place() {
-    if (!desktop.matches) { gallery.style.marginTop = ''; return; }
-    gallery.style.marginTop = MIN_GAP + 'px';
-    const textBottom = gallery.getBoundingClientRect().top + window.scrollY - MIN_GAP;
-    const want = window.innerHeight - img.getBoundingClientRect().height * VISIBLE - textBottom;
-    gallery.style.marginTop = Math.max(MIN_GAP, Math.round(want)) + 'px';
+    if (!desktop.matches) { hero.style.paddingTop = gallery.style.marginTop = ''; return; }
+    const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+    const galleryTop = window.innerHeight - img.getBoundingClientRect().height * VISIBLE;
+    const gap = Math.max(MIN_GAP, Math.round((galleryTop - heroTop - intro.offsetHeight) / 2));
+    hero.style.paddingTop = gap + 'px';
+    gallery.style.marginTop = gap + 'px';
   }
   place();
   window.addEventListener('resize', place);
