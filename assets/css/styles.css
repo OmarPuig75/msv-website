@@ -86,7 +86,7 @@ h1, h2, p { margin: 0; }
 /* ---------- Hero ---------- */
 .hero { padding-top: 152px; text-align: center; }
 .hero-intro { width: min(852px, 100% - 48px); margin-inline: auto; }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.2; letter-spacing: -0.01em; width: min(1000px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.3; letter-spacing: -0.01em; width: min(1000px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
 .hero-intro p { margin-top: 17px; font-size: 20px; line-height: 1.5; }
 
 .hero-gallery {
