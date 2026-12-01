@@ -134,7 +134,7 @@
   const VISIBLE = 0.75;
   // Text with this much air reads as sitting high when mathematically centered,
   // so the copy drops a little below center.
-  const OPTICAL_DROP = 4;
+  const OPTICAL_DROP = 24;
   const bar = document.querySelector('.header-inner');
 
   function place() {
