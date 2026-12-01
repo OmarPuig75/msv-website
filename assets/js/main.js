@@ -141,3 +141,35 @@
   window.addEventListener('resize', place);
   window.addEventListener('load', place); // fonts and images can shift the text first
 })();
+
+// 7. Main navigation: highlight the link for the section you're viewing.
+//    A section counts as current once its top passes 40% of the way down the window;
+//    at the very bottom of the page the last section wins.
+(function () {
+  const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+  const pairs = links
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((p) => p.el);
+  if (!pairs.length) return;
+
+  function setActive(a) {
+    links.forEach((l) => l.classList.toggle('is-active', l === a));
+  }
+  function update() {
+    const line = window.innerHeight * 0.4;
+    let current = pairs[0];
+    pairs.forEach((p) => { if (p.el.id !== 'top' && p.el.getBoundingClientRect().top <= line) current = p; });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = pairs[pairs.length - 1];
+    setActive(current.a);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  links.forEach((a) => a.addEventListener('click', () => setActive(a)));
+  update();
+})();
