@@ -121,7 +121,7 @@
 
 // 6. Hero layout on desktop: place the app screens so their top 75% shows in the
 //    first view (bottom 25% below the fold), then center the intro copy between
-//    the navigation and the screens, with equal space above and below it.
+//    the navigation bar and the screens, nudged slightly low so it looks centered.
 //    Neither space goes below the design's 103px gap.
 (function () {
   const hero = document.querySelector('.hero');
@@ -132,14 +132,22 @@
   const desktop = window.matchMedia('(min-width: 900px)');
   const MIN_GAP = 103;
   const VISIBLE = 0.75;
+  // Text with this much air reads as sitting high when mathematically centered,
+  // so the copy drops a little below center.
+  const OPTICAL_DROP = 24;
+  const bar = document.querySelector('.header-inner');
 
   function place() {
     if (!desktop.matches) { hero.style.paddingTop = gallery.style.marginTop = ''; return; }
+    // Measure from the bottom of the visible nav bar, not the header's padded box.
     const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+    const navBottom = (bar ? bar.getBoundingClientRect().bottom : heroTop) + window.scrollY;
     const galleryTop = window.innerHeight - img.getBoundingClientRect().height * VISIBLE;
-    const gap = Math.max(MIN_GAP, Math.round((galleryTop - heroTop - intro.offsetHeight) / 2));
-    hero.style.paddingTop = gap + 'px';
-    gallery.style.marginTop = gap + 'px';
+    const space = galleryTop - navBottom - intro.offsetHeight; // total empty space to share
+    const above = space / 2 + OPTICAL_DROP;                       // copy sits a touch low
+    const below = Math.max(MIN_GAP, Math.round(space - above));
+    hero.style.paddingTop = Math.max(MIN_GAP, Math.round(above - (heroTop - navBottom))) + 'px';
+    gallery.style.marginTop = below + 'px';
   }
   place();
   window.addEventListener('resize', place);
