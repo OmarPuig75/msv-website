@@ -18,10 +18,3 @@ serves the files as they are.
 ## Live site
 [omarpuig75.github.io/msv-website](https://omarpuig75.github.io/msv-website/)
 
-## Still to do
-- Optional: add an investor inbox in `invest.html` (`data-email` on the form). Empty for now, so the email opens with no recipient filled in.
-- Add destinations for Contact, Privacy Policy and Terms of Service
-
-## Fonts
-The design uses Sabon Next and Helvetica Now. The site uses free Google Fonts
-stand-ins: Libre Baskerville (serif) and Inter (sans).
